@@ -1,0 +1,17 @@
+<div class="gif-card" (click)="onGifClick(gif)">
+  <img [src]="gif.images.fixed_height.url" [alt]="gif.title" />
+
+  <div class="gif-overlay">
+    <div class="overlay-content">
+      @if (gif.user) {
+      <div class="author-info">
+        <img [src]="gif.user.avatar_url" class="author-avatar" alt="avatar" />
+        <span class="author-name">{{
+          gif.user.display_name || gif.username
+        }}</span>
+      </div>
+      }
+      <div class="gif-title">{{ gif.title }}</div>
+    </div>
+  </div>
+</div>

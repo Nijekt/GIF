@@ -1,0 +1,70 @@
+<div>
+  @if (loading()) {
+  <div class="loader-container">
+    <mat-spinner diameter="50"></mat-spinner>
+  </div>
+  } @if (gif(); as g) {
+
+  <div class="grid-container">
+    <div class="image-section">
+      <img [src]="g.images.original.url" [alt]="g.title" class="main-gif" />
+    </div>
+
+    <div class="info-section">
+      <div class="title">{{ g.title }}</div>
+      <div class="mb-1 user-info">
+        Uploaded by:
+        <strong>{{ g.user?.display_name || g.username }}</strong>
+        <img [src]="g.user?.avatar_url" class="author-avatar" alt="No avatar" />
+        @if (g.user?.instagram_url || g.user?.website_url) {
+        <button mat-icon-button [matMenuTriggerFor]="menu">
+          <mat-icon>more_vert</mat-icon>
+        </button>
+        }
+        <mat-menu #menu="matMenu">
+          @if (g.user?.instagram_url) {
+          <button mat-menu-item (click)="goToExternal(g.user?.instagram_url!)">
+            Instagram</button
+          >} @if (g.user?.website_url) {
+          <button mat-menu-item (click)="goToExternal(g.user?.website_url!)">
+            Website
+          </button>
+          }
+        </mat-menu>
+      </div>
+
+      <div class="metadata">
+        <div class="meta-item">
+          <span class="label">Created:</span>
+          <span class="value">{{
+            g.import_datetime | date : "mediumDate"
+          }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="label">Rating:</span>
+          <span class="value">{{ g.rating }}</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button
+          mat-flat-button
+          color="primary"
+          (click)="copyLink(g.images.original.url)"
+        >
+          <mat-icon>link</mat-icon>
+          Copy Link
+        </button>
+        <button
+          mat-stroked-button
+          (click)="downloadGif(g.images.original.url, g.title)"
+        >
+          <mat-icon>download</mat-icon>
+          Download
+        </button>
+      </div>
+    </div>
+  </div>
+
+  }
+</div>

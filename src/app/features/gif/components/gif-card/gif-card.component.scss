@@ -1,0 +1,73 @@
+.gif-card {
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 1rem;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  .gif-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 12px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    color: white;
+    pointer-events: none;
+  }
+
+  &:hover {
+    .gif-overlay {
+      opacity: 1;
+    }
+    img {
+      transform: scale(1.05);
+    }
+  }
+
+  .overlay-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    .author-info {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      .author-avatar {
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .author-name {
+        font-size: 0.85rem;
+        font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+    .gif-title {
+      font-size: 0.75rem;
+      opacity: 0.9;
+      font-weight: 300;
+      overflow: hidden;
+    }
+  }
+}

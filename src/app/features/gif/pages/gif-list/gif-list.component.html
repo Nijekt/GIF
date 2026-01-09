@@ -1,0 +1,30 @@
+<div class="content">
+  <div class="actions mb-1">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <input
+        matInput
+        type="text"
+        [formControl]="searchControl"
+        placeholder="Search by Name"
+      />
+    </mat-form-field>
+
+    <button mat-button (click)="openRandom()">Open Random GIF</button>
+  </div>
+
+  <div class="gif-grid">
+    @for (gif of gif(); track gif.id) {
+    <app-gif-card [gif]="gif" (gifClick)="onGifClick($event)"></app-gif-card>
+    } @empty {
+    <p>There are no gifs</p>
+    }
+  </div>
+
+  <div class="load-more">
+    <button mat-button (click)="loadMore()" [disabled]="loading()">
+      @if (loading()) {
+      <mat-spinner diameter="50"></mat-spinner>
+      } @else { Load more }
+    </button>
+  </div>
+</div>

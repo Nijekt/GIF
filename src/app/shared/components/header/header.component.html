@@ -1,0 +1,30 @@
+<header>
+  <img class="logo" src="/Logo.svg" alt="GIF" routerLink="/" />
+  <div class="search">
+    <mat-form-field appearance="outline" [subscriptSizing]="'dynamic'">
+      <input
+        matInput
+        aria-label="State"
+        [matAutocomplete]="auto"
+        [formControl]="searchControl"
+        placeholder="Find a GIF"
+      />
+      <mat-autocomplete
+        #auto="matAutocomplete"
+        (optionSelected)="onGifSelected($event)"
+      >
+        @for (gif of gifs(); track gif.id) {
+        <mat-option [value]="gif" class="gif-option">
+          <img
+            alt=""
+            class="example-option-img"
+            [src]="gif.images.fixed_height.url"
+            height="25"
+          />
+          <span class="truncate-option">{{ gif.title }}</span>
+        </mat-option>
+        }
+      </mat-autocomplete>
+    </mat-form-field>
+  </div>
+</header>

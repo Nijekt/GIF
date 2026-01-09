@@ -1,0 +1,40 @@
+$searh-width: 400px;
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.search {
+  width: $searh-width;
+
+  mat-form-field {
+    width: 100%;
+  }
+}
+
+.logo {
+  height: 50px;
+  cursor: pointer;
+}
+
+.gif-option {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.truncate-option {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-block;
+  max-width: calc($searh-width - 5rem);
+  vertical-align: middle;
+}
